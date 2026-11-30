@@ -1,0 +1,28 @@
+OK   carrossel avança sozinho para a etapa 2 (sem interação)
+OK   carrossel: setas anterior/próxima e 3 indicadores respondem ao clique
+OK   carrossel: teclado (setas e Enter)
+OK   carrossel: interação para o avanço automático; botão retoma
+OK   links da página pública funcionam (13 endereços, todos 200)
+OK   carrossel e cabeçalho funcionam no celular (390px), sem rolagem lateral
+OK   ALLOW_PUBLIC_REGISTRATION=false: nenhum botão/link de cadastro e rota inexistente (404)
+OK   doador entra (desktop)
+OK   ONG entra (celular 390px)
+OK   doador publica oferta pelo formulário (DOA-2026-000008)
+OK   menu lateral abre no celular e fecha com Esc
+OK   ONG encontra a oferta pela busca (sem endereço exposto)
+OK   catálogo mostra alerta de prazo da retirada (janela termina em menos de 24 h)
+OK   ONG solicita a retirada
+OK   doador vê contador de notificações
+OK   doador recusa outra solicitação pela janela (modal)
+OK   doador aprova → oferta reservada
+OK   endereço e contato liberados para a ONG aprovada
+OK   ONG registra a retirada
+OK   ONG confirma recebimento → comprovante emitido
+OK   doador abre o comprovante
+OK   QR do comprovante decodificado abre a verificação pública sem login; código errado não confirma
+OK   histórico mostra a doação
+OK   relatório abre com painel de impacto (gráficos e tabela de dados)
+OK   admin habilita conta pendente
+OK   admin abre auditoria
+
+UI: 26 etapas concluídas sem erro

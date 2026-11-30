@@ -1,0 +1,154 @@
+PASS BANCO: seed cria banco e contas
+PASS BANCO: schema versão 4 e tabelas criadas
+PASS BANCO: senhas armazenadas com hash
+PASS LOGIN: doador
+PASS LOGIN: ONG
+PASS LOGIN: administrador
+PASS LOGIN: senha errada recusada com mensagem genérica
+PASS LOGIN: e-mail inexistente tem a mesma mensagem (sem enumeração)
+PASS LOGIN: conta pendente não entra
+PASS AUTH: visitante sem login é redirecionado ao login
+PASS PÁGINA INICIAL: visitante vê a página pública sem números inventados
+PASS SEGURANÇA: POST sem token CSRF válido é rejeitado
+PASS OFERTA: validade vencida é bloqueada
+PASS OFERTA: retirada após o vencimento é bloqueada
+PASS OFERTA: sem declaração de elegibilidade é bloqueada
+PASS OFERTA: refeição preparada exige data de produção
+PASS OFERTA: alimento refrigerado exige instruções de armazenamento
+PASS OFERTA: tentativas inválidas não gravaram nada
+PASS OFERTA: criada como DISPONIVEL com código e UUID
+PASS OFERTA: aparece em "Minhas ofertas"
+PASS BUSCA: palavra-chave encontra a oferta
+PASS BUSCA: filtro categoria inclui
+PASS BUSCA: filtro categoria exclui
+PASS BUSCA: filtro conservação
+PASS BUSCA: filtro bairro
+PASS BUSCA: filtro de distância (5 km inclui, 2 km exclui)
+PASS BUSCA: filtro quantidade mínima
+PASS BUSCA: filtro validade
+PASS PRIVACIDADE: catálogo não mostra endereço completo
+PASS PRIVACIDADE: detalhe antes da aprovação não mostra endereço/telefone
+PASS SOLICITAÇÃO: ONG solicita (PENDENTE)
+PASS SOLICITAÇÃO: duplicada é bloqueada
+PASS SOLICITAÇÃO: segunda ONG também solicita
+PASS NOTIFICAÇÃO: doador avisado das solicitações
+PASS PERMISSÃO: ONG não pode aprovar
+PASS PERMISSÃO: outro doador não aprova oferta alheia
+PASS PERMISSÃO: outro doador não cancela oferta alheia
+PASS PERMISSÃO: ONG não abre tela do doador (403)
+PASS PERMISSÃO: doador não abre administração (403)
+PASS PERMISSÃO: doador não abre auditoria (403)
+PASS PERMISSÃO: ONG não cria oferta (403)
+PASS PERMISSÃO: ONG não cria oferta via POST
+PASS APROVAÇÃO: oferta fica RESERVADA
+PASS APROVAÇÃO: solicitação APROVADA
+PASS APROVAÇÃO: outras pendentes ENCERRADAS
+PASS DUPLA APROVAÇÃO: segunda aprovação falha de forma controlada
+PASS DUPLA APROVAÇÃO: falha registrada na auditoria
+PASS RESERVA: oferta reservada some do catálogo
+PASS RESERVA: nova solicitação em oferta reservada é bloqueada
+PASS NOTIFICAÇÃO: ONG aprovada e ONG encerrada notificadas
+PASS PRIVACIDADE: ONG aprovada vê endereço e telefone do doador
+PASS PRIVACIDADE: ONG não aprovada não vê endereço/telefone
+PASS PRIVACIDADE: doador vê contato da ONG aprovada
+PASS PRIVACIDADE: outro doador não acessa a oferta (403)
+PASS AUDITORIA: consulta do admin a dados restritos é registrada
+PASS EDIÇÃO: bloqueada após reserva (tela)
+PASS EDIÇÃO: bloqueada após reserva (POST)
+PASS RETIRADA: confirmar antes da retirada é bloqueado
+PASS PERMISSÃO: ONG não aprovada não registra retirada
+PASS RETIRADA: doador registra (EM_RETIRADA)
+PASS CANCELAMENTO: proibido após a retirada (RN05)
+PASS PERMISSÃO: outra ONG não confirma recebimento
+PASS BOAS PRÁTICAS: oferta mostra instruções de armazenamento e aviso de não certificação
+PASS RECEBIMENTO: exige nome de quem recebeu
+PASS RECEBIMENTO: exige registro das condições conferidas
+PASS RECEBIMENTO: ressalva exige observação
+PASS CONFIRMAÇÃO: quantidade menor exige observação
+PASS CONFIRMAÇÃO: quantidade acima da ofertada é bloqueada
+PASS CONCLUSÃO: oferta CONCLUIDA e comprovante emitido
+PASS RECEBIMENTO: nome de quem recebeu e condições gravados no comprovante
+PASS COMPROVANTE: tela abre após confirmação
+PASS COMPROVANTE: doador acessa
+PASS COMPROVANTE: admin acessa
+PASS COMPROVANTE: ONG não participante é bloqueada (403)
+PASS COMPROVANTE: outro doador é bloqueado (403)
+PASS COMPROVANTE: banco impede alteração do comprovante
+PASS PRIVACIDADE: endereço deixa de aparecer para a ONG após a conclusão
+PASS NOTIFICAÇÃO: retirada e conclusão notificadas
+PASS HISTÓRICO: ONG vê a doação com comprovante
+PASS HISTÓRICO: doador vê a doação
+PASS HISTÓRICO: ONG encerrada vê situação mas não o comprovante alheio
+PASS HISTÓRICO: linha do tempo completa na oferta
+PASS NOTIFICAÇÕES: listadas na tela com contador
+PASS NOTIFICAÇÕES: marcar todas como lidas
+PASS RECUSA: solicitação RECUSADA e oferta continua DISPONIVEL
+PASS RECUSA: ONG notificada com motivo
+PASS RECUSA: solicitação recusada não pode ser aprovada depois
+PASS EDIÇÃO: permitida enquanto disponível
+PASS EDIÇÃO: versão desatualizada é rejeitada (controle otimista)
+PASS CANCELAMENTO: oferta disponível cancelada com motivo
+PASS CANCELAMENTO: cancelada não aparece no catálogo
+PASS DESISTÊNCIA: reserva desfeita e oferta volta a DISPONIVEL
+PASS CONCORRÊNCIA: duas aprovações simultâneas via HTTP → só uma reserva
+PASS CONCORRÊNCIA: 20 rodadas de processos paralelos → sempre exatamente 1 aprovação
+PASS EXPIRAÇÃO: oferta vencida vira EXPIRADA automaticamente
+PASS EXPIRAÇÃO: não aparece nos resultados disponíveis
+PASS EXPIRAÇÃO: solicitação pendente encerrada e envolvidos notificados
+PASS EXPIRAÇÃO: não aceita nova solicitação
+PASS INCIDENTE: aberto pela ONG suspende a oferta (INCIDENTE)
+PASS INCIDENTE: administradores notificados
+PASS INCIDENTE: fluxo bloqueado enquanto suspenso
+PASS INCIDENTE: terceiro não visualiza (403)
+PASS INCIDENTE: admin coloca em análise
+PASS INCIDENTE: resolvido com retomada → volta a RESERVADA
+PASS INCIDENTE: após retirada, resolução cancela a doação
+PASS INCIDENTE: incidente geral sem oferta
+PASS PERMISSÃO: ONG não trata incidentes
+PASS RELATÓRIO: números batem com o banco
+PASS RELATÓRIO: canceladas não contam como concluídas
+PASS RELATÓRIO: taxa de conclusão calculada corretamente
+PASS RELATÓRIO: exportação CSV com comprovantes reais
+PASS RELATÓRIO: doador vê somente os próprios dados
+PASS RELATÓRIO: ONG vê suas solicitações
+PASS RELATÓRIO: período sem dados mostra zero/—, sem números inventados
+PASS CADASTRO: CNPJ obrigatório para ONG/doador
+PASS CADASTRO: declaração de boas práticas obrigatória
+PASS CADASTRO: autocadastro fica PENDENTE com CNPJ e declaração registrados
+PASS CADASTRO: pendente não acessa
+PASS ADMIN: habilita conta e ela passa a entrar
+PASS ADMIN: bloqueio derruba a sessão ativa imediatamente
+PASS ADMIN: conta bloqueada não entra
+PASS ADMIN: não bloqueia a si mesmo
+PASS ADMIN: senha temporária funciona e exige troca
+PASS ADMIN: com senha temporária, outras telas redirecionam para troca
+PASS SENHA: troca de senha funciona
+PASS ADMIN: cria conta ativa (troca de senha obrigatória)
+PASS SENHA: "esqueci minha senha" gera pedido para o admin
+PASS SEGURANÇA: bloqueio temporário após 5 tentativas
+PASS ADMIN: desbloqueio libera o login
+PASS QR: comprovante traz QR Code e o link de verificação
+PASS VERIFICAÇÃO: visitante confirma comprovante autêntico sem login
+PASS VERIFICAÇÃO: página pública não mostra nomes, endereço nem quem recebeu (LGPD)
+PASS VERIFICAÇÃO: código de verificação errado não confirma nem revela dados
+PASS VERIFICAÇÃO: consultas ficam na auditoria (sucesso e falha)
+PASS VERIFICAÇÃO: usuário logado também consegue verificar
+PASS IMPACTO: painel do admin bate com os comprovantes do banco
+PASS IMPACTO: ONG vê só os próprios recebimentos no painel
+PASS ALERTA: catálogo mostra "Retirada termina em" para janela curta
+PASS ALERTA: ONG com reserva recebe um único aviso de prazo de retirada
+PASS ALERTA: página da oferta reservada mostra o prazo
+PASS ALERTA: doador é avisado uma vez de oferta sem solicitação perto do fim
+PASS ALERTA: oferta com janela longa não gera aviso
+PASS AUDITORIA: tela lista eventos
+PASS AUDITORIA: registra acessos negados
+PASS AUDITORIA: registros não podem ser apagados (RN06)
+PASS MIGRAÇÃO: banco da versão anterior é atualizado sem perder dados
+PASS MIGRAÇÃO: regiões novas (Zona Leste, Grande SP) entram e as antigas ganham zona
+PASS PERSISTÊNCIA: dados mantidos após reiniciar o servidor
+PASS REGIÕES: 130 bairros/cidades agrupados por zona (capital, Grande SP, litoral e interior)
+PASS REGIÕES: filtro mostra as zonas em grupos
+PASS PERSISTÊNCIA: rodar o seed de novo não apaga dados
+PASS QUALIDADE: nenhuma mensagem de erro/aviso do PHP nas páginas
+
+RESULTADO: 152/152 verificações passaram

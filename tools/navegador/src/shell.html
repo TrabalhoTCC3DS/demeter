@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deméter</title>
+<style>
+  :root { --bg: #f6f4ee; --fg: #1f2a24; --muted: #5d6b63; --accent: #2f6b45; --card: #ffffff; --line: #dcd8cc; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #151a17; --fg: #e9eee9; --muted: #a6b3ab; --accent: #7cc497; --card: #1e2521; --line: #34403a; } }
+  :root[data-theme="dark"] { --bg: #151a17; --fg: #e9eee9; --muted: #a6b3ab; --accent: #7cc497; --card: #1e2521; --line: #34403a; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--fg); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  #app { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; display: none; background: #fff; }
+  #boot { min-height: 100%; display: flex; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box; }
+  .boot-card { max-width: 420px; width: 100%; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 28px 24px; text-align: center; }
+  .boot-mark { display: inline-flex; width: 48px; height: 48px; border-radius: 12px; background: var(--accent); color: var(--bg); font-weight: 700; font-size: 24px; align-items: center; justify-content: center; }
+  .boot-card h1 { font-size: 22px; margin: 14px 0 6px; }
+  .boot-card p { color: var(--muted); margin: 6px 0; font-size: 15px; line-height: 1.45; }
+  .bar { height: 6px; background: var(--line); border-radius: 99px; overflow: hidden; margin: 18px 0 10px; }
+  .bar span { display: block; height: 100%; width: 5%; background: var(--accent); transition: width .3s; }
+  #boot-error { display: none; text-align: left; background: #fdecea; color: #7a1d14; border-radius: 8px; padding: 10px 12px; font-size: 14px; white-space: pre-wrap; }
+  #tools { position: fixed; right: 12px; bottom: 12px; z-index: 10; display: none; }
+  #tools button { font: inherit; font-size: 13px; border: 1px solid var(--line); background: var(--card); color: var(--fg); border-radius: 99px; padding: 6px 12px; cursor: pointer; opacity: .85; box-shadow: 0 2px 8px rgba(0,0,0,.12); }
+  #tools button:hover { opacity: 1; }
+  #tools-menu { display: none; position: absolute; right: 0; bottom: 40px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px; width: 260px; font-size: 13px; color: var(--muted); box-shadow: 0 6px 20px rgba(0,0,0,.18); }
+  #tools-menu.open { display: block; }
+  #tools-menu p { margin: 0 0 10px; line-height: 1.4; }
+  #tools-menu button { width: 100%; border-radius: 8px; margin-top: 6px; opacity: 1; box-shadow: none; }
+  #busy { position: fixed; top: 0; left: 0; height: 3px; width: 0; background: var(--accent); z-index: 11; transition: width .4s; }
+  @media print { #tools, #busy { display: none !important; } }
+</style>
+</head>
+<body>
+<div id="busy"></div>
+<div id="boot">
+  <div class="boot-card">
+    <span class="boot-mark">D</span>
+    <h1>Deméter</h1>
+    <p id="boot-msg">Preparando o sistema no navegador…</p>
+    <div class="bar"><span id="boot-bar"></span></div>
+    <p style="font-size:13px">Tudo roda neste computador. Nada é instalado e nenhum dado sai do navegador.</p>
+    <div id="boot-error"></div>
+  </div>
+</div>
+<iframe id="app" title="Deméter"></iframe>
+<div id="tools">
+  <div id="tools-menu" role="dialog" aria-label="Opções da demonstração">
+    <p><strong>Versão no navegador.</strong> O PHP e o SQLite do Deméter rodam aqui dentro, em WebAssembly. Os dados ficam salvos neste navegador.</p>
+    <p>Senha de todas as contas de demonstração: <strong>Demeter@2026</strong></p>
+    <button type="button" id="btn-home">Ir para a página inicial</button>
+    <button type="button" id="btn-reset">Apagar dados e recomeçar</button>
+  </div>
+  <button type="button" id="btn-tools" aria-expanded="false">⚙ Demonstração</button>
+</div>
+<script>/*__RUNTIME__*/</script>
+<script>window.__WASM_GZ_B64 = "/*__WASM__*/";</script>
+<script>window.__APP_FILES = /*__FILES__*/;</script>
+<script>
+(function () {
+  'use strict';
+  var ORIGIN = 'http://localhost:8000';
+  var ROOT = '/app/php';
+  var DB_DIR = '/app/database';
+  var DB_FILES = ['demeter.sqlite', 'demeter.sqlite-wal', 'demeter.sqlite-shm'];
+  var IDB_NAME = 'demeter-navegador', IDB_STORE = 'arquivos';
+  var frame = document.getElementById('app');
+  var php, handler, css = '', current = '/index.php', busy = false;
+
+  function setBoot(msg, pct) {
+    document.getElementById('boot-msg').textContent = msg;
+    if (pct != null) document.getElementById('boot-bar').style.width = pct + '%';
+  }
+  function bootError(err) {
+    var box = document.getElementById('boot-error');
+    box.style.display = 'block';
+    box.textContent = 'Não foi possível iniciar o sistema neste navegador.\n' + (err && err.message ? err.message : String(err)) +
+      '\n\nUse uma versão recente do Chrome, Edge ou Firefox.';
+    setBoot('Ocorreu um erro.', 100);
+  }
+
+  // ---------- armazenamento (IndexedDB) ----------
+  function idb() {
+    return new Promise(function (ok, fail) {
+      var r = indexedDB.open(IDB_NAME, 1);
+      r.onupgradeneeded = function () { r.result.createObjectStore(IDB_STORE); };
+      r.onsuccess = function () { ok(r.result); };
+      r.onerror = function () { fail(r.error); };
+    });
+  }
+  function idbDo(mode, fn) {
+    return idb().then(function (db) {
+      return new Promise(function (ok, fail) {
+        var tx = db.transaction(IDB_STORE, mode), st = tx.objectStore(IDB_STORE), out = fn(st);
+        tx.oncomplete = function () { db.close(); ok(out && out.result); };
+        tx.onerror = function () { db.close(); fail(tx.error); };
+      });
+    });
+  }
+  function loadSaved() {
+    return idbDo('readonly', function (st) { return st.get('db'); }).catch(function () { return null; });
+  }
+  var dbVersion = null;
+  function saveDb() {
+    try {
+      var data = {};
+      DB_FILES.forEach(function (f) { var p = DB_DIR + '/' + f; if (php.fileExists(p)) data[f] = php.readFileAsBuffer(p); });
+      dbVersion = Date.now() + '-' + Math.random().toString(36).slice(2);
+      var ver = dbVersion;
+      return idbDo('readwrite', function (st) { st.put(data, 'db'); st.put(ver, 'ver'); }).catch(function () {});
+    } catch (e) { return Promise.resolve(); }
+  }
+  function applyDb(saved) {
+    DB_FILES.forEach(function (f) {
+      var p = DB_DIR + '/' + f;
+      if (saved[f]) php.writeFile(p, new Uint8Array(saved[f])); else if (php.fileExists(p)) php.unlink(p);
+    });
+  }
+  // Outra aba deste navegador alterou o banco? Então carrega a versão mais nova antes de responder.
+  async function syncFromOtherTabs() {
+    var ver = await idbDo('readonly', function (st) { return st.get('ver'); }).catch(function () { return null; });
+    if (!ver || ver === dbVersion) return;
+    var saved = await loadSaved();
+    if (saved) { applyDb(saved); dbVersion = ver; }
+  }
+  function clearSaved() { return idbDo('readwrite', function (st) { st.clear(); }).catch(function () {}); }
+
+
+  // ---------- sessão da aba (sobrevive ao recarregar a página) ----------
+  var SESS_DIR = '/home/web_user';
+  function ssGet(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
+  function ssSet(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
+  var cookieStore = {
+    cookies: (function () { try { return JSON.parse(ssGet('demeter-cookies') || '{}'); } catch (e) { return {}; } })(),
+    rememberCookiesFromResponseHeaders: function (h) {
+      var list = h && h['set-cookie']; if (!list) return;
+      list.forEach(function (c) {
+        var i = c.indexOf('='); if (i < 0) return;
+        var name = c.slice(0, i), val = c.slice(i + 1).split(';')[0];
+        if (/expires=Thu, 01 Jan 1970|max-age=0/i.test(c) || val === 'deleted') delete this.cookies[name]; else this.cookies[name] = val;
+      }, this);
+      ssSet('demeter-cookies', JSON.stringify(this.cookies));
+    },
+    getCookieRequestHeader: function () { var c = this.cookies; return Object.keys(c).map(function (k) { return k + '=' + c[k]; }).join('; '); }
+  };
+  function sessionFile() { var id = cookieStore.cookies.DEMETERSESS; return id && /^[A-Za-z0-9,-]+$/.test(id) ? SESS_DIR + '/sess_' + id : null; }
+  function saveSession() { var f = sessionFile(); if (f && php.fileExists(f)) ssSet('demeter-sess', php.readFileAsText(f)); }
+  function restoreSession() { var f = sessionFile(), d = ssGet('demeter-sess'); if (f && d != null) { php.mkdir(SESS_DIR); php.writeFile(f, d); } }
+
+  // ---------- inicialização ----------
+  async function wasmBytes() {
+    var b64 = window.__WASM_GZ_B64;
+    var bin = atob(b64), n = bin.length, u8 = new Uint8Array(n);
+    for (var i = 0; i < n; i++) u8[i] = bin.charCodeAt(i);
+    window.__WASM_GZ_B64 = null;
+    var stream = new Blob([u8]).stream().pipeThrough(new DecompressionStream('gzip'));
+    return new Uint8Array(await new Response(stream).arrayBuffer());
+  }
+
+  async function boot() {
+    if (typeof DecompressionStream === 'undefined' || typeof WebAssembly === 'undefined') throw new Error('Este navegador é antigo demais.');
+    setBoot('Carregando o PHP (WebAssembly)…', 15);
+    var wasm = await wasmBytes();
+    setBoot('Iniciando o PHP…', 40);
+    var api = window.DemeterPHP;
+    var runtime = await api.loadWebRuntime('8.3', { emscriptenOptions: { wasmBinary: wasm } });
+    php = new api.PHP(runtime);
+    setBoot('Copiando o código do Deméter…', 60);
+    var files = window.__APP_FILES;
+    Object.keys(files).forEach(function (p) {
+      var full = '/app/' + p;
+      php.mkdir(full.substring(0, full.lastIndexOf('/')));
+      php.writeFile(full, files[p]);
+    });
+    php.mkdir(DB_DIR);
+    css = files['php/style.css'] || '';
+    var saved = await loadSaved();
+    if (saved) {
+      setBoot('Recuperando os dados salvos neste navegador…', 70);
+      applyDb(saved);
+    }
+    setBoot(saved ? 'Conferindo o banco de dados…' : 'Criando o banco de demonstração…', 80);
+    var seed = await php.run({ scriptPath: ROOT + '/seed.php' });
+    if (seed.exitCode !== 0) throw new Error('Falha ao preparar o banco: ' + (seed.errors || seed.text));
+    await saveDb();
+    restoreSession();
+    handler = new api.PHPRequestHandler({ php: php, documentRoot: ROOT, absoluteUrl: ORIGIN, cookieStore: cookieStore });
+    setBoot('Pronto!', 100);
+    var start = location.hash.length > 1 ? decodeURIComponent(location.hash.slice(1)) : '/index.php';
+    await go('GET', start, null, true);
+    document.getElementById('boot').style.display = 'none';
+    frame.style.display = 'block';
+    document.getElementById('tools').style.display = 'block';
+  }
+
+  // ---------- navegação ----------
+  function normalize(href) {
+    var u = new URL(href, ORIGIN + current);
+    if (u.origin !== ORIGIN) return null;
+    return u.pathname + u.search + u.hash;
+  }
+  function startBusy() { busy = true; var b = document.getElementById('busy'); b.style.transition = 'none'; b.style.width = '0'; b.offsetWidth; b.style.transition = 'width 1.2s'; b.style.width = '70%'; }
+  function endBusy() { busy = false; var b = document.getElementById('busy'); b.style.transition = 'width .2s'; b.style.width = '100%'; setTimeout(function () { b.style.width = '0'; }, 250); }
+
+  async function go(method, url, body, replace, contentType) {
+    if (busy) return;
+    startBusy();
+    try {
+      await syncFromOtherTabs();
+      var referer = ORIGIN + current;
+      var res, hops = 0;
+      for (;;) {
+        var headers = { Referer: referer, Host: 'localhost:8000' };
+        if (contentType) headers['Content-Type'] = contentType;
+        var req = { method: method, url: url.split('#')[0], headers: headers };
+        if (body != null) req.body = body;
+        res = await handler.request(req);
+        var loc = res.headers && (res.headers.location || res.headers.Location);
+        if (res.httpStatusCode >= 300 && res.httpStatusCode < 400 && loc && hops++ < 10) {
+          referer = ORIGIN + url;
+          url = normalize(Array.isArray(loc) ? loc[0] : loc) || '/index.php';
+          method = 'GET'; body = null; contentType = null;
+          continue;
+        }
+        break;
+      }
+      await saveDb();
+      saveSession();
+      var disp = header(res, 'content-disposition');
+      if (disp && /attachment/i.test(disp)) {
+        var m = /filename="?([^";]+)"?/i.exec(disp);
+        download(res.bytes, m ? m[1] : 'arquivo', header(res, 'content-type') || 'application/octet-stream');
+        return;
+      }
+      show(res.text, url, replace);
+    } catch (e) {
+      show('<!doctype html><meta charset="utf-8"><body style="font-family:sans-serif;padding:24px"><h1>Erro</h1><pre style="white-space:pre-wrap">' +
+        String(e && e.message || e).replace(/</g, '&lt;') + '</pre><p><a href="index.php">Voltar ao início</a></p>', url, replace);
+    } finally { endBusy(); }
+  }
+  function header(res, name) {
+    var h = res.headers || {};
+    for (var k in h) if (k.toLowerCase() === name) return Array.isArray(h[k]) ? h[k][0] : h[k];
+    return null;
+  }
+  function download(bytes, name, type) {
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([bytes], { type: type }));
+    a.download = name; document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  }
+
+  function show(html, url, replace) {
+    current = url.split('#')[0];
+    var frag = url.indexOf('#') >= 0 ? url.slice(url.indexOf('#') + 1) : '';
+    html = html.replace(/<link rel="stylesheet" href="style\.css">/, function () { return '<style>' + css + '</style>'; });
+    frame.onload = function () { wire(frame.contentDocument, frag); };
+    frame.srcdoc = html;
+    var hash = '#' + encodeURI(current);
+    if (location.hash !== hash) {
+      if (replace) history.replaceState(null, '', hash); else history.pushState(null, '', hash);
+    }
+  }
+
+  function wire(doc, frag) {
+    if (!doc) return;
+    document.title = doc.title || 'Deméter';
+    if (frag) { var el = doc.getElementById(frag); if (el) el.scrollIntoView(); }
+    doc.addEventListener('click', function (ev) {
+      if (ev.defaultPrevented || ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey) return;
+      var a = ev.target.closest && ev.target.closest('a[href]');
+      if (!a) return;
+      var raw = a.getAttribute('href');
+      if (/^(mailto:|tel:|javascript:)/i.test(raw)) return;
+      if (raw.charAt(0) === '#') {
+        ev.preventDefault();
+        var t = raw.length > 1 && doc.getElementById(raw.slice(1));
+        if (t) { t.scrollIntoView(); if (t.focus) t.focus({ preventScroll: true }); }
+        return;
+      }
+      ev.preventDefault();
+      var url = normalize(raw);
+      if (!url) { window.open(a.href, '_blank', 'noopener'); return; }
+      go('GET', url);
+    });
+    doc.addEventListener('submit', function (ev) {
+      if (ev.defaultPrevented) return;
+      ev.preventDefault();
+      var f = ev.target;
+      var method = (f.getAttribute('method') || 'GET').toUpperCase();
+      var action = normalize(f.getAttribute('action') || current) || current;
+      var fd = new FormData(f, ev.submitter || undefined);
+      if (method === 'GET') {
+        var u = new URL(action, ORIGIN);
+        u.search = new URLSearchParams(fd).toString();
+        go('GET', u.pathname + u.search);
+        return;
+      }
+      var multipart = /multipart/i.test(f.getAttribute('enctype') || '');
+      if (multipart) {
+        var obj = {}; fd.forEach(function (v, k) { obj[k] = v; });
+        go('POST', action, obj);
+      } else {
+        go('POST', action, new URLSearchParams(fd).toString(), false, 'application/x-www-form-urlencoded');
+      }
+    });
+  }
+
+  window.addEventListener('popstate', function () {
+    var target = location.hash.length > 1 ? decodeURIComponent(location.hash.slice(1)) : '/index.php';
+    if (handler && target !== current) go('GET', target, null, true);
+  });
+
+  // ---------- botões da demonstração ----------
+  var menu = document.getElementById('tools-menu'), tbtn = document.getElementById('btn-tools');
+  tbtn.addEventListener('click', function () { var o = !menu.classList.contains('open'); menu.classList.toggle('open', o); tbtn.setAttribute('aria-expanded', String(o)); });
+  document.getElementById('btn-home').addEventListener('click', function () { menu.classList.remove('open'); go('GET', '/index.php'); });
+  document.getElementById('btn-reset').addEventListener('click', function () {
+    if (!confirm('Apagar todos os dados desta demonstração e recriar os dados de exemplo?')) return;
+    clearSaved().then(function () { try { sessionStorage.clear(); } catch (e) {} location.hash = ''; location.reload(); });
+  });
+
+  window.DemeterApp = { go: go, get current() { return current; } };
+  boot().catch(bootError);
+})();
+</script>
+</body>
+</html>

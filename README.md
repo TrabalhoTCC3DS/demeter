@@ -40,7 +40,9 @@ O Deméter liga as duas pontas com um fluxo **rastreável**: o doador publica, a
 
 ## Abrir o sistema em 10 segundos
 
-Baixe o repositório e dê **dois cliques em [`ABRIR-DEMETER.html`](ABRIR-DEMETER.html)**. Pronto.
+**Online:** https://trabalhotcc3ds.github.io/demeter/ (abre o sistema direto no navegador).
+
+**No computador:** baixe o repositório e dê **dois cliques em [`ABRIR-DEMETER.html`](ABRIR-DEMETER.html)**. Pronto.
 
 O arquivo contém o próprio código PHP do Deméter rodando **dentro do navegador** (PHP compilado para
 WebAssembly). Não precisa instalar nada nem ter internet. Os dados ficam salvos no navegador, e o botão

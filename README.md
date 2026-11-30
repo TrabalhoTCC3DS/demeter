@@ -239,7 +239,7 @@ Os registros de execução estão em [`docs/evidencias/`](docs/evidencias/).
 
 | Documento | Conteúdo |
 |---|---|
-| [`docs/tcc/`](docs/tcc/) | O TCC completo (será publicado após a autorização da entrevistada) |
+| [`docs/tcc/TCC_Demeter_Final.pdf`](docs/tcc/TCC_Demeter_Final.pdf) | **O TCC completo** (75 páginas; também em [Word](docs/tcc/TCC_Demeter_Final.docx)) |
 | [`docs/MANUAL_TECNICO.md`](docs/MANUAL_TECNICO.md) | Instalação, operação, backup e solução de problemas |
 | [`docs/RELATORIO_AUDITORIA.md`](docs/RELATORIO_AUDITORIA.md) | O que foi revisado e corrigido em cada etapa |
 | [`docs/AUDITORIA_UX.md`](docs/AUDITORIA_UX.md) | Problemas de interface encontrados e corrigidos |

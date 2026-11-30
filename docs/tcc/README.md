@@ -1,7 +1,10 @@
 # `docs/tcc/`
 
-O texto completo do TCC (Word e PDF) **ainda não está publicado aqui**: ele inclui a transcrição da entrevista com
-uma profissional da área de alimentação (Apêndice D), e a autorização para divulgação ainda está pendente.
+| Arquivo | Conteúdo |
+|---|---|
+| [`TCC_Demeter_Final.pdf`](TCC_Demeter_Final.pdf) | O TCC completo (75 páginas), para leitura |
+| [`TCC_Demeter_Final.docx`](TCC_Demeter_Final.docx) | O mesmo documento em Word, para edição |
 
-Assim que a autorização sair, os arquivos `TCC_Demeter_Final.docx` e `TCC_Demeter_Final.pdf` serão adicionados
-nesta pasta. Enquanto isso, a documentação técnica está em [`../MANUAL_TECNICO.md`](../MANUAL_TECNICO.md).
+Atualizado em 23 nov. 2026: figuras com a interface final, 152 verificações automatizadas, 130 regiões e a versão
+que abre direto no navegador (`ABRIR-DEMETER.html`). A entrevistada autorizou a divulgação do trabalho; no texto, o
+nome dela continua omitido.

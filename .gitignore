@@ -10,6 +10,3 @@ tools/navegador/package-lock.json
 .DS_Store
 Thumbs.db
 
-# TCC completo: só publicar depois da autorização da entrevistada (ver docs/tcc/README.md)
-docs/tcc/*.docx
-docs/tcc/*.pdf

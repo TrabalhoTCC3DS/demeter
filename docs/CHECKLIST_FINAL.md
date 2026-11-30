@@ -44,7 +44,7 @@ Legenda: **Concluído** = feito · **Validado** = feito e conferido por teste/re
 | Referências conferidas (todas citadas e listadas) | Validado |
 | Sobrenomes de Enzo e Giuseppe; grafia do nome do orientador (“Davi Villar”) | Pendente (equipe) |
 | Nome do professor do componente de TCC na folha de rosto, se exigido | Depende do orientador |
-| Autorização da entrevistada para identificação (hoje anonimizada) | Pendente (equipe) |
+| Autorização da entrevistada para divulgação | Concedida (informado pela equipe em 30 nov. 2026); o nome segue omitido no texto |
 | Data exata da entrevista | Pendente (equipe) |
 | Manter ou desativar a tela pública de cadastro | Depende do orientador |
 | Responsável técnico (Lei nº 15.224/2025, art. 14, § 1º — aguarda regulamento) | Depende do orientador |

@@ -2,7 +2,7 @@
 
 | Item | Conteúdo |
 |---|---|
-| `tcc/` | TCC completo, em Word e PDF (publicado após a autorização da entrevistada) |
+| `tcc/` | TCC completo, em PDF e Word |
 | `MANUAL_TECNICO.md` | Instalação, operação, backup, configuração e solução de problemas (Apêndice C do TCC) |
 | `RELATORIO_AUDITORIA.md` | Histórico do que foi revisado, corrigido e testado em cada etapa |
 | `AUDITORIA_UX.md` | Problemas de interface encontrados pela auditoria automática e como foram corrigidos |

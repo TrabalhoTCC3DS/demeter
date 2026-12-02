@@ -23,6 +23,13 @@ O Deméter liga as duas pontas com um fluxo **rastreável**: o doador publica, a
 > a conferência feita pela ONG no recebimento. A habilitação de contas pelo administrador é controle de acesso,
 > não fiscalização.
 
+## Documentação do projeto
+
+| Documento | Arquivo |
+|---|---|
+| **Documentação completa do TCC** (75 páginas) | [PDF](docs/tcc/TCC_Demeter_Final.pdf) · [Word](docs/tcc/TCC_Demeter_Final.docx) |
+| Manual técnico (instalação, operação e solução de problemas) | [MANUAL_TECNICO.md](docs/MANUAL_TECNICO.md) |
+
 ## Sumário
 
 - [Abrir o sistema em 10 segundos](#abrir-o-sistema-em-10-segundos)
@@ -242,7 +249,6 @@ Os registros de execução estão em [`docs/evidencias/`](docs/evidencias/).
 | Documento | Conteúdo |
 |---|---|
 | [`docs/tcc/TCC_Demeter_Final.pdf`](docs/tcc/TCC_Demeter_Final.pdf) | **O TCC completo** (75 páginas; também em [Word](docs/tcc/TCC_Demeter_Final.docx)) |
-| [`docs/apresentacao/`](docs/apresentacao/README.md) | Roteiro da apresentação (5 min), slides com notas e perguntas da banca |
 | [`docs/MANUAL_TECNICO.md`](docs/MANUAL_TECNICO.md) | Instalação, operação, backup e solução de problemas |
 | [`docs/RELATORIO_AUDITORIA.md`](docs/RELATORIO_AUDITORIA.md) | O que foi revisado e corrigido em cada etapa |
 | [`docs/AUDITORIA_UX.md`](docs/AUDITORIA_UX.md) | Problemas de interface encontrados e corrigidos |

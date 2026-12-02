@@ -64,7 +64,7 @@ Legenda: **Concluído** = feito · **Validado** = feito e conferido por teste/re
 
 | Item | Situação |
 |---|---|
-| Slides online redesenhados, com notas de fala: 9 slides, no máximo 5 min (Davi, Felipe, Giuseppe e Enzo) | Concluído |
+| Slides no padrão de TCC (capa institucional, seções numeradas, fontes e referências), 12 slides, no máximo 5 min (Davi, Felipe, Giuseppe e Enzo) | Concluído |
 | Roteiro e perguntas da banca no repositório (`docs/apresentacao/README.md`) | Concluído |
 | Exportar os slides para PPTX/PDF e levar num pendrive (os slides online são privados) | Pendente (equipe) |
 | Definir quem apresenta cada parte | Concluído: Davi (abertura e lei), Felipe (entrevista e requisitos), Giuseppe (software e demonstração), Enzo (resultados) |

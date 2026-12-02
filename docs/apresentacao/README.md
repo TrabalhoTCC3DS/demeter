@@ -1,6 +1,6 @@
 # Apresentação do TCC — Deméter
 
-Apresentação de **no máximo 5 minutos** (4 min 50 s planejados) com **Davi** (abertura e base legal), **Felipe** (entrevista e requisitos), **Giuseppe** (software e demonstração) e **Enzo** (resultados e conclusão).
+Apresentação de **no máximo 5 minutos** (4 min 50 s planejados, 12 slides no padrão de TCC) com **Davi** (abertura e base legal), **Felipe** (entrevista e requisitos), **Giuseppe** (software e demonstração) e **Enzo** (resultados e conclusão).
 
 - Site (o sistema rodando no navegador): https://trabalhotcc3ds.github.io/demeter/
 - Sem internet: abrir [`ABRIR-DEMETER.html`](../../ABRIR-DEMETER.html)
@@ -18,73 +18,97 @@ O Deméter **não contorna a lei: ele torna a doação possível dentro dela.**
 
 | Tempo | Slide | Quem |
 | --- | --- | --- |
-| 0:00–0:25 | 1 · Capa | Davi |
-| 0:25–0:50 | 2 · Pergunta de pesquisa | Davi |
-| 0:50–1:20 | 3 · A lei permite doar e protege quem doa | Davi |
-| 1:20–1:45 | 4 · Entrevista | Felipe |
-| 1:45–2:15 | 5 · Requisitos e fluxo | Felipe |
-| 2:15–2:40 | 6 · Como construímos | Giuseppe |
-| 2:40–3:10 | 7 · Garantias | Giuseppe |
+| 0:00–0:10 | 1 · Capa | Davi |
+| 0:10–0:30 | 2 · 1 Introdução | Davi |
+| 0:30–0:55 | 3 · 2 Problema de pesquisa e objetivos | Davi |
+| 0:55–1:20 | 4 · 3 Fundamentação: marco legal | Davi |
+| 1:20–1:45 | 5 · 4 Validação com especialista | Felipe |
+| 1:45–2:15 | 6 · 5 Desenvolvimento: requisitos e fluxo | Felipe |
+| 2:15–2:40 | 7 · 6 Desenvolvimento: arquitetura | Giuseppe |
+| 2:40–3:10 | 8 · 7 Desenvolvimento: segurança e banco | Giuseppe |
 | 3:10–4:05 | Demonstração ao vivo no site (sem slide) | Giuseppe |
-| 4:05–4:40 | 8 · Resultados e conclusão | Enzo |
-| 4:40–4:50 | 9 · Obrigado | Enzo |
+| 4:05–4:25 | 9 · 8 Resultados | Enzo |
+| 4:25–4:45 | 10 · 9 Conclusão | Enzo |
+| — | 11 · Referências (passa direto) | Enzo |
+| 4:45–4:50 | 12 · Obrigado | Enzo |
 
 ## Slides e falas
 
 O texto de cada slide e as notas de fala. O que está marcado "decorar" deve ser dito exatamente.
 
-### Slide 1 · Excedente de alimentos chega a quem precisa.
+### Slide 1 · Desperdício de alimentos por comércios e sua relação com pessoas em vulnerabilidade social
 
 **Na tela:**
 
+> CENTRO PAULA SOUZA · ETEC PROF. CAMARGO ARANHA
+> Ensino Médio Integrado ao Técnico em Desenvolvimento de Sistemas
 > D
 > Deméter
-> Excedente de alimentos chega a quem precisa.
-> Plataforma web que liga comércios com excedente de alimento a ONGs que precisam dele.
-> 24,2%
-> dos lares brasileiros com insegurança alimentar em 2024 (IBGE, 2025)
-> 1,05 bi t
-> de resíduos alimentares em 2022 (PNUMA, 2024)
-> Davi Almeida · Enzo · Felipe Fernandes · Gabriel Correia · Giuseppe · Pedro Henrique Melo dos Santos · Orientador: Prof. Davi Villar · Etec Prof. Camargo Aranha · 2026
+> Desperdício de alimentos por comércios e sua relação com pessoas em vulnerabilidade social
+> Deméter, plataforma digital para intermediar doações
+> Pedro Henrique Melo dos Santos · Davi Almeida · Felipe Fernandes · Enzo · Gabriel Correia · Giuseppe
+> Orientador: Prof. Davi Villar · São Paulo · 2026
 
 **Notas de fala:**
 
-DAVI · 0:00–0:25 (25 s)
+DAVI · 0:00–0:10 (10 s)
 
 PRIMEIRA FRASE (decorar): "Boa tarde. Somos a equipe do Deméter, uma plataforma web que liga comércios que têm alimento sobrando a ONGs que precisam dele."
 
-"Em 2024, 24,2% dos lares brasileiros tinham algum grau de insegurança alimentar, segundo o IBGE, e o PNUMA estimou 1,05 bilhão de toneladas de resíduos alimentares em 2022. Comida existe: o comércio tem e a ONG precisa, mas os dois não se encontram."
+TRANSIÇÃO: avança direto para a introdução.
 
-TRANSIÇÃO: "Daí veio a nossa pergunta de pesquisa."
-
-### Slide 2 · Como conectar, com segurança, privacidade e rastreabilidade, quem tem excedente a quem atende pessoas em vulnerabilidade?
+### Slide 2 · Comida existe, mas não chega a quem precisa
 
 **Na tela:**
 
-> Pergunta de pesquisa
-> Como conectar, com segurança, privacidade e rastreabilidade, quem tem excedente a quem atende pessoas em vulnerabilidade?
-> Objetivo
-> Desenvolver uma plataforma com um processo rastreável e simples para registrar, solicitar, retirar e concluir doações.
-> Metodologia
-> Pesquisa aplicada: dados e bibliografia (IBGE, PNUMA, FAO), legislação, entrevista com nutricionista e desenvolvimento em etapas, com testes.
+> 1 · Introdução
+> Comida existe, mas não chega a quem precisa
+> 24,2%
+> dos domicílios brasileiros tinham algum grau de insegurança alimentar em 2024
+> Fonte: IBGE (2025)
+> 1,05 bi t
+> de resíduos alimentares em 2022, em domicílios, serviços de alimentação e varejo
+> Fonte: PNUMA (2024)
+> Justificativa: o comércio tem excedente próprio para consumo, a ONG precisa dele, e falta um processo que conecte os dois com segurança e registro.
 > Deméter · TCC · Etec Prof. Camargo Aranha · 2026
 > Davi Almeida · 02
 
 **Notas de fala:**
 
-DAVI · 0:25–0:50 (25 s)
+DAVI · 0:10–0:30 (20 s)
 
-Ler com calma (decorar): "Como uma plataforma digital pode conectar, com segurança, privacidade e rastreabilidade, comércios com excedente próprio para consumo e organizações que atendem pessoas em vulnerabilidade?"
+"Em 2024, 24,2% dos lares brasileiros tinham algum grau de insegurança alimentar, segundo o IBGE, e o PNUMA estimou 1,05 bilhão de toneladas de resíduos alimentares em 2022. Comida existe: o comércio tem o excedente e a ONG precisa dele, mas falta um processo que conecte os dois com segurança e registro."
 
-"Nosso objetivo foi desenvolver um processo rastreável e simples para registrar, solicitar, retirar e concluir cada doação. A pesquisa é aplicada: usamos dados e bibliografia, estudamos a legislação, entrevistamos uma nutricionista e desenvolvemos o sistema em etapas, testando cada uma."
+TRANSIÇÃO: "Daí veio a nossa pergunta de pesquisa."
 
-TRANSIÇÃO: "E a primeira coisa que estudamos foi a lei."
-
-### Slide 3 · A lei permite doar e protege quem doa
+### Slide 3 · Como conectar, com segurança, privacidade e rastreabilidade, comércios com excedente e organizações que atendem pessoas em vulnerabilidade?
 
 **Na tela:**
 
-> Base legal · Lei nº 15.224/2025
+> 2 · Problema de pesquisa e objetivos
+> Como conectar, com segurança, privacidade e rastreabilidade, comércios com excedente e organizações que atendem pessoas em vulnerabilidade?
+> Objetivo geral
+> Desenvolver uma plataforma com um processo rastreável e simples para registrar, solicitar, retirar e concluir doações.
+> Metodologia
+> Pesquisa aplicada, exploratória e descritiva: bibliografia e dados, legislação, entrevista com nutricionista e desenvolvimento incremental com testes.
+> Deméter · TCC · Etec Prof. Camargo Aranha · 2026
+> Davi Almeida · 03
+
+**Notas de fala:**
+
+DAVI · 0:30–0:55 (25 s)
+
+Ler com calma (decorar): "Como uma plataforma digital pode conectar, com segurança, privacidade e rastreabilidade, comércios com excedente próprio para consumo e organizações que atendem pessoas em vulnerabilidade?"
+
+"Nosso objetivo geral foi desenvolver um processo rastreável e simples para registrar, solicitar, retirar e concluir cada doação. A pesquisa é aplicada: usamos bibliografia e dados, estudamos a legislação, entrevistamos uma nutricionista e desenvolvemos o sistema em etapas, testando cada uma."
+
+Objetivos específicos e hipótese: TCC, seções 2.2 e 1.4 (responder se perguntarem).
+
+### Slide 4 · A lei permite doar e protege quem doa
+
+**Na tela:**
+
+> 3 · Fundamentação · Marco legal
 > A lei permite doar e protege quem doa
 > Permite · art. 14
 > Doar alimento dentro da validade e com a segurança para consumo mantida.
@@ -93,36 +117,38 @@ TRANSIÇÃO: "E a primeira coisa que estudamos foi a lei."
 > No Deméter
 > Entra: excedente separado antes do descarte e declarado próprio para consumo.
 > Fica fora: restos de prato e alimento servido ou exposto.
-> O Deméter registra a declaração do doador e a conferência da ONG; não certifica o alimento.
+> Também orientam o projeto: LGPD (Lei nº 13.709/2018) e boas práticas da RDC Anvisa nº 216/2004.
+> Fonte: BRASIL (2025); BRASIL (2018); ANVISA (2004)
 > Deméter · TCC · Etec Prof. Camargo Aranha · 2026
-> Davi Almeida · 03
+> Davi Almeida · 04
 
 **Notas de fala:**
 
-DAVI · 0:50–1:20 (30 s)
+DAVI · 0:55–1:20 (25 s)
 
 PRIMEIRA FRASE (decorar): "A maior barreira para doar não era a lei: era o medo de ser responsabilizado."
 
-"A Lei 15.224, de 2025, permite doar alimento dentro da validade e com a segurança para consumo mantida, e protege quem doa de boa-fé: o doador só responde se houver dolo. Por isso delimitamos o que entra: restos de prato e alimento servido ou exposto ficam fora; só entra o excedente separado antes do descarte e declarado próprio para consumo."
+"A Lei 15.224, de 2025, permite doar alimento dentro da validade e com a segurança mantida, e protege quem doa de boa-fé: o doador só responde se houver dolo. Por isso delimitamos o que entra: só o excedente separado antes do descarte e declarado próprio para consumo; restos de prato e alimento exposto ficam fora."
 
 ÚLTIMA FRASE (decorar): "O Deméter não contorna a lei: ele torna a doação possível dentro dela."
 
-NUNCA dizer "burlar" ou "driblar". TRANSIÇÃO: "O Felipe entrevistou uma nutricionista para levar isso à prática."
+NUNCA dizer "burlar". TRANSIÇÃO: "O Felipe validou isso com uma especialista."
 
-### Slide 4 · O que ouvimos virou regra no sistema
+### Slide 5 · O que a nutricionista apontou virou regra no sistema
 
 **Na tela:**
 
-> Entrevista com nutricionista
-> O que ouvimos virou regra no sistema
-> O que ouvimos → Regra no Deméter
+> 4 · Validação com especialista
+> O que a nutricionista apontou virou regra no sistema
+> Achado da entrevista → Decisão de projeto
 > “Sobra limpa”: não exposta, com tempo e temperatura controlados → Declaração de elegibilidade em cada oferta
 > Perecíveis têm mais risco → Instruções de armazenamento obrigatórias
 > Informar produção e validade → Validade sempre; produção em refeições prontas
 > Registrar quem recebeu → Nome de quem recebeu e condições conferidas
 > Só organizações legalizadas → CNPJ, boas práticas e habilitação pelo administrador
+> Fonte: entrevista com nutricionista da área de gestão de serviços de alimentação, conduzida por Felipe Fernandes (2026). Informação verbal.
 > Deméter · TCC · Etec Prof. Camargo Aranha · 2026
-> Felipe Fernandes · 04
+> Felipe Fernandes · 05
 
 **Notas de fala:**
 
@@ -130,15 +156,15 @@ FELIPE · 1:20–1:45 (25 s)
 
 PRIMEIRA FRASE (decorar): "Para levar a lei para a prática, eu entrevistei uma nutricionista que trabalha com gestão de serviços de alimentação, e ela mudou o sistema."
 
-"Ela explicou a 'sobra limpa', que virou a declaração do doador em cada oferta. Perecíveis viraram instruções de armazenamento obrigatórias, produção e validade passaram a ser exigidas, o recebimento registra quem recebeu e em que condições, e só participam organizações com CNPJ e boas práticas, habilitadas pelo administrador."
+"Ela explicou a 'sobra limpa', que virou a declaração do doador em cada oferta. Perecíveis viraram instruções de armazenamento obrigatórias, produção e validade passaram a ser exigidas, o recebimento registra quem recebeu e em que condições, e só participam organizações com CNPJ e boas práticas."
 
-Se perguntarem: é prática profissional; a obrigação legal continua vindo da lei.
+Se perguntarem: é prática profissional; a obrigação legal vem da lei. (TCC, Quadro 2.)
 
-### Slide 5 · Uma oferta, uma reserva, um comprovante
+### Slide 6 · Uma oferta, uma reserva, um comprovante
 
 **Na tela:**
 
-> Requisitos e fluxo
+> 5 · Desenvolvimento · Requisitos e fluxo
 > Uma oferta, uma reserva, um comprovante
 > 1
 > Doador publica
@@ -164,7 +190,7 @@ Se perguntarem: é prática profissional; a obrigação legal continua vindo da 
 > DOA-2026-000001
 > código público de cada oferta, sem dados pessoais
 > Deméter · TCC · Etec Prof. Camargo Aranha · 2026
-> Felipe Fernandes · 05
+> Felipe Fernandes · 06
 
 **Notas de fala:**
 
@@ -176,11 +202,11 @@ FELIPE · 1:45–2:15 (30 s)
 
 TRANSIÇÃO: "O Giuseppe, responsável pelo software, explica como construímos." (Modelagem: TCC, Quadro 10 e Figuras 2 e 3.)
 
-### Slide 6 · Simples de instalar, rígido nas regras
+### Slide 7 · Simples de instalar, rígido nas regras
 
 **Na tela:**
 
-> Como construímos
+> 6 · Desenvolvimento · Arquitetura
 > Simples de instalar, rígido nas regras
 > PHP 8 e SQLite, sem framework: roda em qualquer computador, sem instalar servidor de banco.
 > O mesmo código roda direto no navegador (WebAssembly) e está publicado em trabalhotcc3ds.github.io/demeter.
@@ -194,7 +220,7 @@ TRANSIÇÃO: "O Giuseppe, responsável pelo software, explica como construímos.
 > SQLite
 > 10 tabelas, índices únicos e gatilhos
 > Deméter · TCC · Etec Prof. Camargo Aranha · 2026
-> Giuseppe · 06
+> Giuseppe · 07
 
 **Notas de fala:**
 
@@ -206,11 +232,11 @@ GIUSEPPE · 2:15–2:40 (25 s)
 
 Se perguntarem por que não Node/MySQL: era o plano inicial; trocamos pelo mais simples de instalar e demonstrar, sem perder as garantias. Uso público exigiria servidor com HTTPS.
 
-### Slide 7 · As regras ficam garantidas no próprio banco
+### Slide 8 · As regras ficam garantidas no próprio banco
 
 **Na tela:**
 
-> Segurança, LGPD e banco de dados
+> 7 · Desenvolvimento · Segurança e banco de dados
 > As regras ficam garantidas no próprio banco
 > Reserva única
 > aprovação atômica e índice único: duas ONGs nunca ficam com a mesma oferta
@@ -222,7 +248,7 @@ Se perguntarem por que não Node/MySQL: era o plano inicial; trocamos pelo mais 
 > código SHA-256 e QR Code para verificação pública, sem dados pessoais
 > Senhas com bcrypt · token CSRF em todo formulário · o sistema não certifica o alimento
 > Deméter · TCC · Etec Prof. Camargo Aranha · 2026
-> Giuseppe · 07
+> Giuseppe · 08
 
 **Notas de fala:**
 
@@ -236,38 +262,82 @@ PRIMEIRA FRASE: "E as regras importantes ficam garantidas no próprio banco, nã
 
 DEPOIS DESTE SLIDE: trocar para o site e fazer a demonstração (3:10–4:05, 55 s; passo a passo no roteiro e nas notas do slide escondido "Demonstração"). Ao terminar, voltar aos slides: o Enzo assume.
 
-### Slide 8 · O que comprovamos e o que ainda não
+### Slide 9 · Os testes confirmam o funcionamento técnico
 
 **Na tela:**
 
-> Resultados e conclusão
-> O que comprovamos e o que ainda não
+> 8 · Resultados
+> Os testes confirmam o funcionamento técnico
 > 152
-> verificações automáticas
+> verificações automáticas aprovadas
 > 26
 > etapas na interface real
 > 210
 > telas auditadas, 0 problemas
 > 20
-> rodadas simultâneas, 1 reserva
+> rodadas simultâneas, sempre 1 reserva
 > Comprovado
-> Fluxo completo da oferta ao comprovante, privacidade do endereço e relatórios só com dados reais.
+> Fluxo completo da oferta ao comprovante, reserva única, privacidade do endereço e relatórios só com dados registrados.
 > Ainda não medido
 > Impacto social (desperdício evitado, pessoas atendidas): exige piloto com usuários reais.
+> Fonte: registros de execução em docs/evidencias (e2e_test.py, ui_flow.py, ux_audit.py), 18 nov. 2026; ambiente local, dados fictícios.
 > Deméter · TCC · Etec Prof. Camargo Aranha · 2026
-> Enzo · 08
+> Enzo · 09
 
 **Notas de fala:**
 
-ENZO · 4:05–4:40 (35 s)
+ENZO · 4:05–4:25 (20 s)
 
-"Nada foi declarado como funcionando sem teste: rodamos 152 verificações automáticas, 26 etapas clicando na interface real e uma auditoria de 210 telas. O mais importante é a concorrência: em 20 rodadas de aprovações simultâneas, sempre só uma ONG ficou com a oferta."
+"Nada foi declarado como funcionando sem teste: rodamos 152 verificações automáticas, 26 etapas clicando na interface real e uma auditoria de 210 telas. O mais importante é a concorrência: em 20 rodadas de aprovações simultâneas, sempre só uma ONG ficou com a oferta. O que ainda não medimos é o impacto social, que exige um piloto."
 
-"Respondendo à pergunta de pesquisa: comprovamos que dá para conectar comércio e ONG com rastreabilidade e privacidade. O que ainda não dá para afirmar é o impacto social, quanto desperdício é evitado, porque isso exige um piloto com usuários reais."
+### Slide 10 · Dá para conectar comércio e ONG com rastreabilidade e privacidade
+
+**Na tela:**
+
+> 9 · Conclusão
+> Dá para conectar comércio e ONG com rastreabilidade e privacidade
+> Resposta ao problema
+> Regras verificáveis tornam a doação rastreável: reserva única, endereço protegido e comprovante íntegro, sem certificar o alimento.
+> A hipótese se confirma na parte técnica; a redução de tempo e de desperdício depende de piloto.
+> Trabalhos futuros
+> - Piloto com comércios e ONGs reais
+> - Hospedagem com HTTPS
+> - Avisos por e-mail
+> - Testes de usabilidade e acessibilidade
+> Deméter · TCC · Etec Prof. Camargo Aranha · 2026
+> Enzo · 10
+
+**Notas de fala:**
+
+ENZO · 4:25–4:45 (20 s)
+
+"Respondendo à pergunta de pesquisa: comprovamos que dá para conectar comércio e ONG com rastreabilidade e privacidade, com regras que o próprio sistema garante, sem certificar o alimento. A hipótese se confirma na parte técnica; a redução de tempo e de desperdício só um piloto vai mostrar."
 
 ÚLTIMA FRASE (decorar): "Os próximos passos são esse piloto, a hospedagem com HTTPS e os avisos por e-mail."
 
-### Slide 9 · Obrigado.
+Depois desta fala, avança pelo slide de referências sem comentar e vai ao "Obrigado".
+
+### Slide 11 · Principais fontes citadas
+
+**Na tela:**
+
+> Referências
+> Principais fontes citadas
+> AGÊNCIA NACIONAL DE VIGILÂNCIA SANITÁRIA (ANVISA). Resolução RDC nº 216, de 15 de setembro de 2004. Brasília, DF: Anvisa, 2004.
+> BRASIL. Lei nº 13.709, de 14 de agosto de 2018. Lei Geral de Proteção de Dados Pessoais (LGPD). Brasília, DF, 2018.
+> BRASIL. Lei nº 15.224, de 30 de setembro de 2025. Institui a Política Nacional de Combate à Perda e ao Desperdício de Alimentos. Brasília, DF, 2025.
+> INSTITUTO BRASILEIRO DE GEOGRAFIA E ESTATÍSTICA (IBGE). Mais de dois milhões de lares saem da insegurança alimentar em 2024. Agência de Notícias IBGE, Rio de Janeiro, 10 out. 2025.
+> PROGRAMA DAS NAÇÕES UNIDAS PARA O MEIO AMBIENTE (PNUMA). Food Waste Index Report 2024. Nairobi: UNEP, 2024.
+> CENTRO PAULA SOUZA. Manual para elaboração do Trabalho de Conclusão de Curso das Escolas Técnicas do Centro Paula Souza. São Paulo: CPS, 2022.
+> Lista completa, com endereços e datas de acesso, nas Referências do TCC.
+> Deméter · TCC · Etec Prof. Camargo Aranha · 2026
+> Enzo · 11
+
+**Notas de fala:**
+
+ENZO · passa direto (0 s). Não ler. Se a banca pedir, a lista completa está no TCC (página 62).
+
+### Slide 12 · Obrigado.
 
 **Na tela:**
 
@@ -284,7 +354,7 @@ ENZO · 4:05–4:40 (35 s)
 
 **Notas de fala:**
 
-ENZO · 4:40–4:50 (10 s)
+ENZO · 4:45–4:50 (5 s)
 
 "Obrigado. O Deméter mostra que dá para doar com segurança jurídica e rastreabilidade, sem certificar o alimento. O site, o código e o TCC estão no GitHub. Estamos à disposição."
 

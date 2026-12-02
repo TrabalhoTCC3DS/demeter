@@ -64,10 +64,10 @@ Legenda: **Concluído** = feito · **Validado** = feito e conferido por teste/re
 
 | Item | Situação |
 |---|---|
-| Slides online com notas de fala: 9 slides, 4 apresentadores (Giuseppe + 3 a definir), no máximo 5 min | Concluído |
+| Slides online redesenhados, com notas de fala: 9 slides, no máximo 5 min (Davi, Felipe, Giuseppe e Enzo) | Concluído |
 | Roteiro e perguntas da banca no repositório (`docs/apresentacao/README.md`) | Concluído |
 | Exportar os slides para PPTX/PDF e levar num pendrive (os slides online são privados) | Pendente (equipe) |
-| Definir os Apresentadores 1, 2 e 3 | Pendente (equipe) |
+| Definir quem apresenta cada parte | Concluído: Davi (abertura e lei), Felipe (entrevista e requisitos), Giuseppe (software e demonstração), Enzo (resultados) |
 | Ensaiar a demonstração de 55 s no site (Giuseppe) | Pendente (equipe) |
 | Plano B da demonstração | `ABRIR-DEMETER.html` no pendrive (sem internet) e Figuras 14 e 15 do TCC; o vídeo antigo está desatualizado |
 | Ensaio cronometrado e teste no computador/projetor da apresentação | Pendente (equipe) |

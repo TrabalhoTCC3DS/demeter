@@ -271,7 +271,7 @@ LGPD (Lei nº 13.709/2018) e RDC Anvisa nº 216/2004.
 
 ## Equipe e créditos
 
-Pedro Henrique Melo dos Santos · Davi Almeida · Felipe Fernandes · Enzo · Gabriel Correia · Giuseppe<br>
+Pedro Henrique Melo dos Santos · Davi Almeida · Felipe Fernandes · Enzo da Cunha · Gabriel Correia · Giuseppe Carbone<br>
 Orientador: Prof. Davi Villar · Etec Prof. Camargo Aranha · 2026
 
 Componentes de terceiros:

@@ -26,7 +26,7 @@ Legenda: **Concluído** = feito · **Validado** = feito e conferido por teste/re
 | Execução no Windows com XAMPP registrada com evidência (print/vídeo) | Pendente (equipe) |
 | Versionar o código no repositório do projeto | Concluído: https://github.com/TrabalhoTCC3DS/demeter (público) |
 | Versão que roda no navegador (`ABRIR-DEMETER.html`), sem instalar nada | Validado (17/17 etapas e 104 páginas sem erro) |
-| Publicar o sistema na internet (GitHub Pages: https://trabalhotcc3ds.github.io/demeter/) | Pendente (equipe): ativar em Settings → Pages e conferir |
+| Publicar o sistema na internet (GitHub Pages: https://trabalhotcc3ds.github.io/demeter/) | Concluído (ativado pela equipe) |
 | Código comentado e organizado em pastas, com README em cada pasta | Concluído |
 | Testes com usuários reais, acessibilidade formal com leitor de tela/auditoria WCAG completa, desempenho, HTTPS, piloto | Pendente (fora do escopo desta entrega) |
 
@@ -46,7 +46,7 @@ Legenda: **Concluído** = feito · **Validado** = feito e conferido por teste/re
 | Formatação do Manual das Etecs (margens, fonte, espaçamento, paginação, títulos, legendas) | Concluído |
 | Referências conferidas (todas citadas e listadas) | Validado |
 | Sobrenomes de todos os integrantes (Enzo da Cunha e Giuseppe Carbone) no TCC, nos slides e no README | Concluído (2 dez. 2026) |
-| Grafia do nome do orientador (“Davi Villar”) | Pendente (equipe) |
+| Grafia do nome do orientador (“Davi Villar”) | Confirmada pela equipe (2 dez. 2026) |
 | Nome do professor do componente de TCC na folha de rosto, se exigido | Depende do orientador |
 | Autorização da entrevistada para divulgação | Concedida (informado pela equipe em 30 nov. 2026); o nome segue omitido no texto |
 | Data exata da entrevista | Pendente (equipe) |

@@ -1,4 +1,4 @@
-# Checklist final — TCC Deméter (17 nov. 2026)
+# Checklist final — TCC Deméter (2 dez. 2026)
 
 Legenda: **Concluído** = feito · **Validado** = feito e conferido por teste/revisão · **Pendente** = falta fazer ·
 **Depende do orientador** = exige decisão da orientação/professor de TCC.
@@ -22,9 +22,12 @@ Legenda: **Concluído** = feito · **Validado** = feito e conferido por teste/re
 | QR Code no comprovante + verificação pública sem dados pessoais (QR lido por decodificador nos testes) | Validado |
 | Painel de impacto com gráficos (valores conferidos com o banco nos testes) | Validado |
 | Alertas de prazo de retirada (selo e notificação única) | Validado |
-| Ler o QR com celular real na rede do local da apresentação | Pendente (equipe) |
+| Ler o QR com celular real | Não se aplica à demonstração no site: os dados ficam no navegador de quem apresenta (exigiria servidor com o sistema em PHP) |
 | Execução no Windows com XAMPP registrada com evidência (print/vídeo) | Pendente (equipe) |
-| Versionar o código no repositório do projeto | Pendente (equipe) |
+| Versionar o código no repositório do projeto | Concluído: https://github.com/TrabalhoTCC3DS/demeter (público) |
+| Versão que roda no navegador (`ABRIR-DEMETER.html`), sem instalar nada | Validado (17/17 etapas e 104 páginas sem erro) |
+| Publicar o sistema na internet (GitHub Pages: https://trabalhotcc3ds.github.io/demeter/) | Pendente (equipe): ativar em Settings → Pages e conferir |
+| Código comentado e organizado em pastas, com README em cada pasta | Concluído |
 | Testes com usuários reais, acessibilidade formal com leitor de tela/auditoria WCAG completa, desempenho, HTTPS, piloto | Pendente (fora do escopo desta entrega) |
 
 ## Documentação
@@ -42,7 +45,7 @@ Legenda: **Concluído** = feito · **Validado** = feito e conferido por teste/re
 | Matriz de rastreabilidade, checklist e manual técnico atualizados | Concluído |
 | Formatação do Manual das Etecs (margens, fonte, espaçamento, paginação, títulos, legendas) | Concluído |
 | Referências conferidas (todas citadas e listadas) | Validado |
-| Sobrenomes de Enzo e Giuseppe; grafia do nome do orientador (“Davi Villar”) | Pendente (equipe) |
+| Sobrenomes de Enzo e Giuseppe; grafia do nome do orientador (“Davi Villar”) (TCC, slides e README) | Pendente (equipe) |
 | Nome do professor do componente de TCC na folha de rosto, se exigido | Depende do orientador |
 | Autorização da entrevistada para divulgação | Concedida (informado pela equipe em 30 nov. 2026); o nome segue omitido no texto |
 | Data exata da entrevista | Pendente (equipe) |
@@ -52,6 +55,8 @@ Legenda: **Concluído** = feito · **Validado** = feito e conferido por teste/re
 | Gerar o PDF final no Word com Arial instalada (o PDF entregue usa Liberation Sans, métrica idêntica) | Pendente (equipe) |
 | Abrir o DOCX no Word e atualizar campos (Ctrl+A, F9) após qualquer edição | Pendente (equipe) |
 | Revisão final de português e diário de bordo | Pendente (equipe) |
+| Link do repositório e do site no TCC (RNF08, seção 8 e Apêndice B) | Concluído (2 dez. 2026) |
+| Ícones da interface em SVG e 130 regiões; figuras do TCC refeitas | Concluído (23 nov. 2026) |
 | Recorte de alimentos elegíveis explícito no TCC (seções 1.5 e 3.4, Quadro de decisões) | Concluído |
 | Entrevistador identificado (Felipe Fernandes) também na seção 4.3 | Concluído |
 
@@ -59,10 +64,12 @@ Legenda: **Concluído** = feito · **Validado** = feito e conferido por teste/re
 
 | Item | Situação |
 |---|---|
-| Slides, PowerPoint e PDF com notas de fala (versão final com as melhorias) | Concluído |
-| Roteiro final da banca (5 min 30 s com melhorias) e 32 perguntas com respostas | Concluído |
-| Cronometrar a nova demonstração (QR, verificação e painel) | Pendente (equipe) |
-| Vídeo de plano B da demonstração (gravado em Linux, anterior às melhorias: não mostra QR, painel e alertas) | Concluído |
+| Slides online com notas de fala: 9 slides, 4 apresentadores (Giuseppe + 3 a definir), no máximo 5 min | Concluído |
+| Roteiro e perguntas da banca no repositório (`docs/apresentacao/README.md`) | Concluído |
+| Exportar os slides para PPTX/PDF e levar num pendrive (os slides online são privados) | Pendente (equipe) |
+| Definir os Apresentadores 1, 2 e 3 | Pendente (equipe) |
+| Ensaiar a demonstração de 55 s no site (Giuseppe) | Pendente (equipe) |
+| Plano B da demonstração | `ABRIR-DEMETER.html` no pendrive (sem internet) e Figuras 14 e 15 do TCC; o vídeo antigo está desatualizado |
 | Ensaio cronometrado e teste no computador/projetor da apresentação | Pendente (equipe) |
 
 **Conclusão:** o sistema e a documentação estão coerentes entre si e prontos para revisão do orientador, mas o TCC
